@@ -1,0 +1,6 @@
+{
+  "name": "Mapa de Contatos - Quinta do Portal",
+  "description": "Visualização geográfica e gerenciamento de contatos com busca e mapa interativo",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
