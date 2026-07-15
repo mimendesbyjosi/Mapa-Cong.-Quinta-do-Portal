@@ -34,6 +34,8 @@ interface SidebarProps {
   onResetDatabase: () => void;
   hasNewPick: boolean;
   setHasNewPick: (val: boolean) => void;
+  viewMode?: 'both' | 'list' | 'map';
+  setViewMode?: (mode: 'both' | 'list' | 'map') => void;
 }
 
 export default function Sidebar({
@@ -51,6 +53,8 @@ export default function Sidebar({
   onResetDatabase,
   hasNewPick,
   setHasNewPick,
+  viewMode = 'both',
+  setViewMode,
 }: SidebarProps) {
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedGroup, setSelectedGroup] = useState<GroupType>('Todos');
@@ -401,7 +405,7 @@ export default function Sidebar({
   };
 
   return (
-    <div id="sidebar-container" className="w-full md:w-[420px] h-full flex flex-col bg-white border-r border-slate-200 shadow-xl z-20 overflow-hidden">
+    <div id="sidebar-container" className={`w-full ${viewMode === 'list' ? 'md:w-full' : 'md:w-[420px]'} h-full flex flex-col bg-white border-r border-slate-200 shadow-xl z-20 overflow-hidden`}>
       
       {/* HEADER */}
       <div className="p-6 border-b border-slate-100 bg-white flex flex-col gap-1 shrink-0">
@@ -694,6 +698,18 @@ export default function Sidebar({
               )}
             </div>
           </div>
+
+          {/* View on Map Button when in List-only mode */}
+          {viewMode === 'list' && setViewMode && (
+            <button
+              type="button"
+              onClick={() => setViewMode('map')}
+              className="w-full py-3 px-4 bg-indigo-600 hover:bg-indigo-700 text-white font-bold rounded-2xl text-xs flex items-center justify-center space-x-2 transition duration-150 shadow-lg shadow-indigo-100/50 cursor-pointer"
+            >
+              <Compass className="w-4 h-4 animate-bounce" />
+              <span>Ver este Contato no Mapa</span>
+            </button>
+          )}
 
           {/* Quick Adjust Location Widget */}
           <div className="p-4 bg-indigo-50/50 rounded-2xl border border-indigo-100/50 space-y-2.5">
